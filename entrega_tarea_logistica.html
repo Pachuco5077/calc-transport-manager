@@ -1,0 +1,553 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrega - Optimización Logística con IA</title>
+  <style>
+    :root {
+      --bg: #f2f7fb;
+      --bg-soft: #ffffffcc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --card: #ffffffd9;
+      --primary: #0ea5e9;
+      --primary-2: #14b8a6;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --shadow: 0 20px 40px rgba(2, 6, 23, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #020617;
+      --bg-soft: #0f172acc;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --card: #0f172acc;
+      --primary: #22d3ee;
+      --primary-2: #2dd4bf;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 600px at 0% -20%, rgba(34, 211, 238, 0.18), transparent 55%),
+        radial-gradient(900px 600px at 100% -15%, rgba(20, 184, 166, 0.15), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    #particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .container { width: min(1200px, 94vw); margin: 0 auto; padding: 22px 0 32px; }
+
+    .topbar {
+      position: sticky; top: 10px; z-index: 10;
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px;
+      backdrop-filter: blur(12px); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 { margin: 0; font-size: 1.1rem; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    button, select, input, textarea { font: inherit; color: inherit; }
+
+    .btn, .input, .select, .textarea {
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card); color: var(--text); padding: 9px 11px;
+    }
+    .btn { cursor: pointer; font-weight: 600; transition: .2s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { border-color: transparent; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: white; }
+
+    .hero {
+      margin-top: 18px; background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
+    }
+
+    .hero h2 { margin: 0; font-size: 1.5rem; }
+    .hero p { margin: 8px 0 0; color: var(--muted); }
+
+    .grid { margin-top: 16px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 14px; }
+    .card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
+    .card h3 { margin: 0 0 10px; font-size: 1.05rem; }
+
+    .form-grid-3, .form-grid-2 { display: grid; gap: 10px; }
+    .form-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .field label { display: block; font-size: .82rem; color: var(--muted); margin-bottom: 4px; }
+
+    .toggle {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+      display: flex; align-items: center; justify-content: space-between; margin-top: 8px; background: var(--card);
+    }
+    .toggle small { color: var(--muted); display: block; }
+
+    .transport-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .transport { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--card); cursor: pointer; transition: .2s ease; }
+    .transport.active { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 28%, transparent); }
+    .transport strong { display: block; font-size: .92rem; }
+    .transport span { color: var(--muted); font-size: .8rem; }
+
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    .results { margin-top: 14px; display: none; gap: 12px; grid-template-columns: 1.1fr .9fr; }
+    .results.active { display: grid; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .metric { border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 8px; }
+    .metric p { margin: 0; }
+    .metric .label { color: var(--muted); font-size: .74rem; }
+    .metric .value { font-size: 1.15rem; font-weight: 700; }
+
+    .status { display: inline-block; border-radius: 999px; padding: 4px 9px; font-size: .75rem; font-weight: 700; }
+    .status.ok { background: color-mix(in oklab, var(--ok) 20%, transparent); color: var(--ok); }
+    .status.bad { background: color-mix(in oklab, var(--danger) 20%, transparent); color: var(--danger); }
+
+    .guide, .alerts, .view-wrap, .bars, .ref { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 10px; }
+    .guide ul, .alerts ul { margin: 8px 0 0 18px; padding: 0; }
+
+    .bar { margin-bottom: 8px; }
+    .bar .top { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: 4px; }
+    .track { height: 8px; border-radius: 999px; background: color-mix(in oklab, var(--border) 55%, transparent); overflow: hidden; }
+    .fill { height: 100%; background: var(--primary); }
+    .fill.warn { background: var(--warn); }
+    .fill.bad { background: var(--danger); }
+
+    .view-wrap img { width: 100%; height: 210px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+
+    .legend { display: flex; align-items: center; gap: 10px; font-size: .78rem; color: var(--muted); margin-top: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .dot.used { background: var(--primary); }
+    .dot.free { background: color-mix(in oklab, var(--border) 65%, transparent); }
+
+    .mini-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 8px; }
+    .mini-cell { aspect-ratio: 1/1; border-radius: 2px; background: color-mix(in oklab, var(--border) 65%, transparent); }
+    .mini-cell.used { background: var(--primary); }
+
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+
+    .logbook { margin-top: 14px; border: 1px dashed var(--border); border-radius: 12px; padding: 10px; color: var(--muted); font-size: .88rem; }
+    .error { color: var(--danger); font-size: .82rem; margin-top: 6px; }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .results { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .form-grid-3, .form-grid-2, .transport-grid { grid-template-columns: 1fr; }
+      .controls { flex-wrap: wrap; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <canvas id="particles"></canvas>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1 id="brandTitle">LogiCalc AI - Entrega HTML</h1>
+        <p id="brandSubtitle">Optimización del espacio de carga en expediciones</p>
+      </div>
+      <div class="controls">
+        <select id="langSelect" class="select" aria-label="Idioma">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+        </select>
+        <button id="themeBtn" class="btn" type="button">🌙 / ☀️</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2 id="mainTitle">Optimizador de Carga Logística</h2>
+      <p id="mainSubtitle">Introduce los datos de tu mercancía para estimar capacidad, ocupación y riesgos antes de cargar.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h3 id="formTitle">1) Formulario de entrada y características</h3>
+        <div class="form-grid-3">
+          <div class="field"><label id="lblLargo" for="largo">Largo (m)</label><input id="largo" class="input" type="number" min="0" step="0.01" /></div>
+          <div class="field"><label id="lblAncho" for="ancho">Ancho (m)</label><input id="ancho" class="input" type="number" min="0" step="0.01" /></div>
+          <div class="field"><label id="lblAlto" for="alto">Alto (m)</label><input id="alto" class="input" type="number" min="0" step="0.01" /></div>
+        </div>
+
+        <div class="form-grid-2" style="margin-top:10px">
+          <div class="field"><label id="lblPeso" for="pesoUnidad">Peso por unidad (kg)</label><input id="pesoUnidad" class="input" type="number" min="0" step="0.1" /></div>
+          <div class="field"><label id="lblUnidades" for="numUnidades">Número de unidades</label><input id="numUnidades" class="input" type="number" min="1" step="1" /></div>
+        </div>
+
+        <div class="form-grid-2" style="margin-top:10px">
+          <div class="field"><label id="lblTipo" for="tipoCarga">Tipo de carga</label>
+            <select id="tipoCarga" class="select"><option value="">Seleccionar...</option><option value="paletizada">Paletizada</option><option value="no_paletizada">No paletizada</option></select>
+          </div>
+          <div class="field" id="paletCodeWrap"><label id="lblPalet" for="codigoPalet">Código identificativo del palet</label><input id="codigoPalet" class="input" type="text" placeholder="EUR-FAKE-2026-001" /></div>
+        </div>
+
+        <div class="toggle"><div><strong id="lblApilable">Apilable</strong><small id="descApilable">Permite estiba vertical.</small></div><input id="apilable" type="checkbox" checked /></div>
+        <div class="toggle"><div><strong id="lblFragil">Mercancía frágil</strong><small id="descFragil">Reduce eficiencia para mayor seguridad.</small></div><input id="fragil" type="checkbox" /></div>
+        <div class="toggle"><div><strong id="lblPeligrosa">Mercancía peligrosa</strong><small id="descPeligrosa">Aplica normativa ADR.</small></div><input id="peligrosa" type="checkbox" /></div>
+
+        <div class="field" style="margin-top:10px"><label id="lblReq" for="requisitos">Requisitos especiales</label><textarea id="requisitos" class="textarea" rows="3" placeholder="Temperatura, orientación, sujeción..."></textarea></div>
+
+        <div class="actions"><button id="calcBtn" class="btn btn-primary" type="button">Calcular optimización</button><button id="clearBtn" class="btn" type="button">Limpiar</button></div>
+        <div id="formError" class="error"></div>
+      </section>
+
+      <section class="card">
+        <h3 id="transportTitle">2) Selección del medio de transporte</h3>
+        <div id="transportGrid" class="transport-grid"></div>
+        <div class="ref" style="margin-top:10px"><strong id="restrictionsTitle">Limitaciones relevantes del medio</strong><ul id="selectedRestrictions" style="margin:8px 0 0 18px; padding:0; color:var(--muted)"></ul></div>
+      </section>
+    </div>
+
+    <section id="results" class="results">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;"><h3 id="resultsTitle" style="margin:0">3) Resultados</h3><span id="factibleStatus" class="status ok">Factible</span></div>
+
+        <div class="metrics" style="margin-top:10px">
+          <div class="metric"><p class="label" id="m1Label">Unidades máximas cargables</p><p class="value" id="m1Value">0</p></div>
+          <div class="metric"><p class="label" id="m2Label">Distribución</p><p class="value" id="m2Value">0 x 0 x 0</p></div>
+          <div class="metric"><p class="label" id="m3Label">Ocupación volumen</p><p class="value" id="m3Value">0%</p></div>
+          <div class="metric"><p class="label" id="m4Label">Uso de peso</p><p class="value" id="m4Value">0%</p></div>
+        </div>
+
+        <div class="guide"><strong id="guideTitle">Cómo leer este resultado</strong><ul><li id="guide1">Si no es factible, hay que ajustar peso, dimensiones o unidades.</li><li id="guide2">Busca equilibrio entre % de volumen y % de peso para aprovechar mejor el viaje.</li><li id="guide3">Revisa avisos para evitar incidencias operativas y de seguridad.</li></ul></div>
+
+        <div class="bars" style="margin-top:10px">
+          <div class="bar"><div class="top"><span id="barVolLabel">Volumen</span><span id="barVolVal">0%</span></div><div class="track"><div id="barVolFill" class="fill" style="width:0%"></div></div></div>
+          <div class="bar"><div class="top"><span id="barPesoLabel">Peso</span><span id="barPesoVal">0%</span></div><div class="track"><div id="barPesoFill" class="fill" style="width:0%"></div></div></div>
+        </div>
+
+        <div class="alerts" style="margin-top:10px"><strong id="alertsTitle">Avisos</strong><ul id="alertsList"></ul></div>
+      </div>
+
+      <div class="card">
+        <h3 id="viewTitle">Vista representativa de carga</h3>
+        <div class="view-wrap">
+          <p id="viewHint" style="margin:0 0 8px; color:var(--muted)">Imagen orientativa del medio seleccionado.</p>
+          <img id="transportImg" alt="Transporte seleccionado" />
+          <p id="transportCaption" style="margin:8px 0 0; color:var(--muted)"></p>
+          <div class="mini-grid" id="miniGrid"></div>
+          <div class="legend"><span><span class="dot used"></span> <span id="usedLabel">Ocupado</span></span><span><span class="dot free"></span> <span id="freeLabel">Libre</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h3 id="refTitle">Referencia logística solicitada (dimensiones, peso y limitaciones)</h3>
+      <div class="ref" style="overflow:auto; max-height: 380px;"><table><thead><tr><th id="thElem">Elemento</th><th id="thDim">Dimensiones máximas (L x A x H)</th><th id="thPeso">Peso máximo permitido</th><th id="thLim">Limitación relevante</th></tr></thead><tbody id="refBody"></tbody></table></div>
+      <div class="logbook"><strong id="logTitle">Plantilla breve para tu PDF de entrega</strong><p id="logText">Incluye: prompt inicial, iteraciones/mejoras, problemas encontrados, cómo los resolviste y validación final en incógnito.</p></div>
+    </section>
+  </div>
+
+  <script>
+    const i18n = {
+      es: {
+        brandSubtitle: 'Optimización del espacio de carga en expediciones',
+        mainTitle: 'Optimizador de Carga Logística',
+        mainSubtitle: 'Introduce los datos de tu mercancía para estimar capacidad, ocupación y riesgos antes de cargar.',
+        formTitle: '1) Formulario de entrada y características',
+        transportTitle: '2) Selección del medio de transporte',
+        restrictionsTitle: 'Limitaciones relevantes del medio',
+        resultsTitle: '3) Resultados',
+        formErrorBase: 'Completa correctamente: ',
+        fields: { largo: 'Largo (m)', ancho: 'Ancho (m)', alto: 'Alto (m)', peso: 'Peso por unidad (kg)', unidades: 'Número de unidades', tipo: 'Tipo de carga', palet: 'Código identificativo del palet', req: 'Requisitos especiales', apilable: 'Apilable', fragil: 'Mercancía frágil', peligrosa: 'Mercancía peligrosa', descApilable: 'Permite estiba vertical.', descFragil: 'Reduce eficiencia para mayor seguridad.', descPeligrosa: 'Aplica normativa ADR.' },
+        buttons: { calc: 'Calcular optimización', clear: 'Limpiar' },
+        metrics: { maxUnits: 'Unidades cargadas / máximo posible', distrib: 'Distribución (filas x columnas x alturas)', vol: 'Ocupación volumen', peso: 'Uso de peso' },
+        guideTitle: 'Cómo leer este resultado',
+        guide: ['Si no es factible, hay que ajustar peso, dimensiones o unidades.', 'Busca equilibrio entre % de volumen y % de peso para aprovechar mejor el viaje.', 'Revisa avisos para evitar incidencias operativas y de seguridad.'],
+        bars: { vol: 'Volumen', peso: 'Peso' },
+        alertsTitle: 'Avisos',
+        viewTitle: 'Vista representativa de carga',
+        viewHint: 'Imagen orientativa del medio seleccionado.',
+        used: 'Ocupado', free: 'Libre', factible: 'Factible', noFactible: 'No factible',
+        noWarnings: 'Sin avisos críticos. Configuración estable.',
+        warnings: { overweight: 'Exceso de peso: supera el máximo permitido.', overvolume: 'Exceso de volumen: no cabe toda la expedición.', dangerous: 'Carga peligrosa: requiere ADR y segregación.', fragile: 'Carga frágil: capacidad ajustada por seguridad.', noStack: 'Carga no apilable: se limita a una sola altura.', orientation: 'Requisito de orientación: puede reducir la capacidad efectiva.', pending: 'Quedan unidades sin cargar en este medio.' },
+        refTitle: 'Referencia logística solicitada (dimensiones, peso y limitaciones)',
+        thElem: 'Elemento', thDim: 'Dimensiones máximas (L x A x H)', thPeso: 'Peso máximo permitido', thLim: 'Limitación relevante',
+        logTitle: 'Plantilla breve para tu PDF de entrega',
+        logText: 'Incluye: prompt inicial, iteraciones/mejoras, problemas encontrados, cómo los resolviste y validación final en incógnito.'
+      },
+      en: {
+        brandSubtitle: 'Cargo space optimization for shipments',
+        mainTitle: 'Logistics Load Optimizer',
+        mainSubtitle: 'Enter your cargo data to estimate capacity, occupancy, and risks before loading.',
+        formTitle: '1) Input form and cargo features',
+        transportTitle: '2) Transport mode selection',
+        restrictionsTitle: 'Relevant mode limitations',
+        resultsTitle: '3) Results',
+        formErrorBase: 'Please complete correctly: ',
+        fields: { largo: 'Length (m)', ancho: 'Width (m)', alto: 'Height (m)', peso: 'Unit weight (kg)', unidades: 'Number of units', tipo: 'Cargo type', palet: 'Pallet ID code', req: 'Special requirements', apilable: 'Stackable', fragil: 'Fragile cargo', peligrosa: 'Dangerous cargo', descApilable: 'Allows vertical stacking.', descFragil: 'Capacity is reduced for safer handling.', descPeligrosa: 'ADR regulations apply.' },
+        buttons: { calc: 'Run optimization', clear: 'Clear' },
+        metrics: { maxUnits: 'Loaded units / max possible', distrib: 'Distribution (rows x columns x levels)', vol: 'Volume occupancy', peso: 'Weight usage' },
+        guideTitle: 'How to read this result',
+        guide: ['If not feasible, adjust weight, dimensions, or unit count.', 'Try to balance volume and weight percentages for better efficiency.', 'Use alerts to prevent operational and safety incidents.'],
+        bars: { vol: 'Volume', peso: 'Weight' },
+        alertsTitle: 'Alerts',
+        viewTitle: 'Representative load view',
+        viewHint: 'Reference image of the selected transport mode.',
+        used: 'Used', free: 'Free', factible: 'Feasible', noFactible: 'Not feasible',
+        noWarnings: 'No critical alerts. Stable setup.',
+        warnings: { overweight: 'Overweight: exceeds the allowed maximum.', overvolume: 'Overvolume: the full shipment does not fit.', dangerous: 'Dangerous cargo: ADR and segregation required.', fragile: 'Fragile cargo: effective capacity reduced for safety.', noStack: 'Non-stackable cargo: limited to one level.', orientation: 'Orientation requirement: may reduce effective capacity.', pending: 'Some units remain unloaded with this mode.' },
+        refTitle: 'Requested logistics reference (dimensions, weight, limitations)',
+        thElem: 'Item', thDim: 'Max dimensions (L x W x H)', thPeso: 'Maximum allowed weight', thLim: 'Relevant limitation',
+        logTitle: 'Short template for your PDF submission',
+        logText: 'Include: initial prompt, iterations/improvements, issues found, how you solved them, and final incognito validation.'
+      }
+    };
+
+    const DATA = [
+      { id: 'cont20', name: { es: 'Contenedor 20 pies', en: "20' container" }, tipo: { es: 'Contenedor', en: 'Container' }, l: 5.9, w: 2.35, h: 2.39, vol: 33.2, peso: 28200, image: 'https://images.unsplash.com/photo-1586528116493-cf66f50e4256?auto=format&fit=crop&w=1200&q=80', caption: { es: 'Contenedor marítimo de 20 pies para expediciones estándar.', en: "20' shipping container for standard shipments." }, limitation: { es: 'Carga útil típica aproximada hasta 21.770 kg (según tara/naviera).', en: 'Typical payload up to about 21,770 kg (depends on tare/carrier).' }, restrictions: [{ es: 'Puerta interior aprox. 2,28 x 2,26 m.', en: 'Door opening approx. 2.28 x 2.26 m.' }, { es: 'Exige reparto uniforme del peso.', en: 'Requires balanced weight distribution.' }] },
+      { id: 'cont40', name: { es: 'Contenedor 40 pies', en: "40' container" }, tipo: { es: 'Contenedor', en: 'Container' }, l: 12.03, w: 2.35, h: 2.39, vol: 67.7, peso: 26680, image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80', caption: { es: 'Contenedor de 40 pies para mayor volumen de mercancía.', en: "40' container for larger cargo volume." }, limitation: { es: 'Mayor longitud: controlar reparto longitudinal de peso.', en: 'Longer body: monitor longitudinal weight balance.' }, restrictions: [{ es: 'Riesgo de espacio muerto con bultos pequeños.', en: 'Dead space risk with small packages.' }, { es: 'Verificar límites de terminal.', en: 'Check terminal load limits.' }] },
+      { id: 'semirremolque', name: { es: 'Semirremolque estándar', en: 'Standard semitrailer' }, tipo: { es: 'Carretera', en: 'Road' }, l: 13.6, w: 2.45, h: 2.7, vol: 89.8, peso: 24000, image: 'https://images.unsplash.com/photo-1592838064575-70ed626d3a0e?auto=format&fit=crop&w=1200&q=80', caption: { es: 'Semirremolque estándar para rutas nacionales/internacionales.', en: 'Standard semitrailer for domestic/international routes.' }, limitation: { es: 'Sujeto a normativa de masas por ejes y país.', en: 'Subject to axle and country mass regulations.' }, restrictions: [{ es: 'Necesita correcta estiba y amarre.', en: 'Proper stowage and lashing required.' }, { es: 'Limitado por accesos y radios de giro.', en: 'Limited by access and turning radius.' }] },
+      { id: 'remolque12', name: { es: 'Remolque de 12 metros', en: '12-meter trailer' }, tipo: { es: 'Carretera', en: 'Road' }, l: 12, w: 2.5, h: 2.5, vol: 75, peso: 20000, image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=80', caption: { es: 'Remolque de 12 m para distribución regional.', en: '12-meter trailer for regional distribution.' }, limitation: { es: 'Conviene centrar carga para estabilidad en frenada/curva.', en: 'Load centering improves stability while braking/cornering.' }, restrictions: [{ es: 'Puede tener restricciones urbanas.', en: 'May face urban restrictions.' }, { es: 'Control de altura útil en bultos altos.', en: 'Height control needed for tall packages.' }] },
+      { id: 'europalet', selectable: false, name: { es: 'Europalet (EUR-1)', en: 'Euro pallet (EUR-1)' }, tipo: { es: 'Unidad de carga', en: 'Load unit' }, l: 1.2, w: 0.8, h: 0.144, vol: 0.138, peso: 1500, image: '', caption: { es: '', en: '' }, limitation: { es: 'Carga recomendada habitual entre 1.000 y 1.500 kg.', en: 'Typical recommended load between 1,000 and 1,500 kg.' }, restrictions: [{ es: 'Verificar estado estructural antes de usar.', en: 'Check structural condition before use.' }, { es: 'Proteger ante humedad/lluvia.', en: 'Protect from moisture/rain.' }] }
+    ];
+
+    const state = { lang: 'es', theme: localStorage.getItem('theme_html_delivery') || 'dark', selectedId: 'cont20' };
+    const $ = (id) => document.getElementById(id);
+
+    function applyTheme() { document.body.setAttribute('data-theme', state.theme); localStorage.setItem('theme_html_delivery', state.theme); }
+    function t(path) { const parts = path.split('.'); let cur = i18n[state.lang]; for (const p of parts) cur = cur?.[p]; return cur ?? path; }
+
+    function applyTexts() {
+      const tx = i18n[state.lang];
+      $('brandSubtitle').textContent = tx.brandSubtitle; $('mainTitle').textContent = tx.mainTitle; $('mainSubtitle').textContent = tx.mainSubtitle;
+      $('formTitle').textContent = tx.formTitle; $('transportTitle').textContent = tx.transportTitle; $('restrictionsTitle').textContent = tx.restrictionsTitle; $('resultsTitle').textContent = tx.resultsTitle;
+      $('lblLargo').textContent = tx.fields.largo; $('lblAncho').textContent = tx.fields.ancho; $('lblAlto').textContent = tx.fields.alto; $('lblPeso').textContent = tx.fields.peso; $('lblUnidades').textContent = tx.fields.unidades;
+      $('lblTipo').textContent = tx.fields.tipo; $('lblPalet').textContent = tx.fields.palet; $('lblReq').textContent = tx.fields.req; $('lblApilable').textContent = tx.fields.apilable; $('lblFragil').textContent = tx.fields.fragil; $('lblPeligrosa').textContent = tx.fields.peligrosa;
+      $('descApilable').textContent = tx.fields.descApilable; $('descFragil').textContent = tx.fields.descFragil; $('descPeligrosa').textContent = tx.fields.descPeligrosa;
+      $('calcBtn').textContent = tx.buttons.calc; $('clearBtn').textContent = tx.buttons.clear;
+      $('m1Label').textContent = tx.metrics.maxUnits; $('m2Label').textContent = tx.metrics.distrib; $('m3Label').textContent = tx.metrics.vol; $('m4Label').textContent = tx.metrics.peso;
+      $('guideTitle').textContent = tx.guideTitle; $('guide1').textContent = tx.guide[0]; $('guide2').textContent = tx.guide[1]; $('guide3').textContent = tx.guide[2];
+      $('barVolLabel').textContent = tx.bars.vol; $('barPesoLabel').textContent = tx.bars.peso; $('alertsTitle').textContent = tx.alertsTitle;
+      $('viewTitle').textContent = tx.viewTitle; $('viewHint').textContent = tx.viewHint; $('usedLabel').textContent = tx.used; $('freeLabel').textContent = tx.free;
+      $('refTitle').textContent = tx.refTitle; $('thElem').textContent = tx.thElem; $('thDim').textContent = tx.thDim; $('thPeso').textContent = tx.thPeso; $('thLim').textContent = tx.thLim;
+      $('logTitle').textContent = tx.logTitle; $('logText').textContent = tx.logText;
+      document.documentElement.lang = state.lang;
+      renderTransports(); renderReference(); renderSelectedRestrictions();
+    }
+    function renderReference() {
+      const tbody = $('refBody'); tbody.innerHTML = '';
+      DATA.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${item.name[state.lang]}</td><td>${item.l} x ${item.w} x ${item.h} m</td><td>${item.peso.toLocaleString()} kg</td><td>${item.limitation[state.lang]}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderTransports() {
+      const box = $('transportGrid'); box.innerHTML = '';
+      DATA.filter(d => d.selectable !== false).forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'transport' + (state.selectedId === item.id ? ' active' : '');
+        div.innerHTML = `<strong>${item.name[state.lang]}</strong><span>${item.tipo[state.lang]} · ${item.l} x ${item.w} x ${item.h} m</span><br /><span>${item.vol} m³ · ${item.peso.toLocaleString()} kg</span>`;
+        div.onclick = () => { state.selectedId = item.id; renderTransports(); renderSelectedRestrictions(); };
+        box.appendChild(div);
+      });
+    }
+
+    function renderSelectedRestrictions() {
+      const item = DATA.find(d => d.id === state.selectedId) || DATA[0];
+      const ul = $('selectedRestrictions'); ul.innerHTML = '';
+      [item.limitation[state.lang], ...item.restrictions.map(r => r[state.lang])].forEach((txt) => {
+        const li = document.createElement('li'); li.textContent = txt; ul.appendChild(li);
+      });
+    }
+
+    function parseNum(id) { return Number.parseFloat($(id).value); }
+
+    function computeOptimization(cargo, transport) {
+      const orientations = [[cargo.l, cargo.w, cargo.h], [cargo.w, cargo.l, cargo.h]];
+      const best = orientations.map(([l, w, h]) => {
+        const rows = Math.floor(transport.l / l), cols = Math.floor(transport.w / w), levels = cargo.apilable ? Math.max(1, Math.floor(transport.h / h)) : 1;
+        return { rows, cols, levels, cap: Math.max(0, rows * cols * levels) };
+      }).sort((a, b) => b.cap - a.cap)[0];
+
+      const capAdj = Math.floor(best.cap * (cargo.fragil ? 0.9 : 1));
+      const unitVol = cargo.l * cargo.w * cargo.h;
+      const maxByWeight = cargo.weight > 0 ? Math.floor(transport.peso / cargo.weight) : 0;
+      const maxByVolume = unitVol > 0 ? Math.floor(transport.vol / unitVol) : 0;
+      const maxLoadable = Math.max(0, Math.min(capAdj, maxByWeight, maxByVolume));
+      const loaded = Math.min(cargo.units, maxLoadable);
+      const totalVol = loaded * unitVol;
+      const totalWeight = loaded * cargo.weight;
+      const volPct = transport.vol > 0 ? (totalVol / transport.vol) * 100 : 0;
+      const weightPct = transport.peso > 0 ? (totalWeight / transport.peso) * 100 : 0;
+      const requestedVol = cargo.units * unitVol;
+      const requestedWeight = cargo.units * cargo.weight;
+      const feasible = cargo.units <= maxLoadable;
+      const unitsPerLevel = Math.max(1, best.rows * best.cols);
+      const levelsUsed = Math.min(best.levels, Math.max(1, Math.ceil(loaded / unitsPerLevel)));
+
+      const warnings = [];
+      if (requestedWeight > transport.peso) warnings.push('overweight');
+      if (requestedVol > transport.vol) warnings.push('overvolume');
+      if (cargo.peligrosa) warnings.push('dangerous');
+      if (cargo.fragil) warnings.push('fragile');
+      if (!cargo.apilable) warnings.push('noStack');
+      if ((cargo.req || '').toLowerCase().includes('orient')) warnings.push('orientation');
+      if (cargo.units > maxLoadable) warnings.push('pending');
+
+      return {
+        feasible,
+        rows: best.rows,
+        cols: best.cols,
+        levels: levelsUsed,
+        levelsMax: best.levels,
+        maxUnits: loaded,
+        maxLoadable,
+        requestedUnits: cargo.units,
+        volPct,
+        weightPct,
+        warnings,
+        transport,
+      };
+    }
+
+    function setBar(fillId, valId, pct, invalid) {
+      const fill = $(fillId), val = $(valId), p = Math.max(0, Math.min(100, pct));
+      fill.style.width = p.toFixed(1) + '%';
+      fill.className = 'fill' + (invalid ? ' bad' : p > 85 ? ' warn' : '');
+      val.textContent = pct.toFixed(1) + '%';
+    }
+
+    function renderMiniGrid(used, total) {
+      const box = $('miniGrid'); box.innerHTML = '';
+      const cells = Math.max(8, Math.min(48, total || 8));
+      const usedCells = Math.round((used / Math.max(1, total)) * cells);
+      for (let i = 0; i < cells; i++) {
+        const c = document.createElement('div'); c.className = 'mini-cell' + (i < usedCells ? ' used' : ''); box.appendChild(c);
+      }
+    }
+
+    function calculate() {
+      const requiredErrors = [];
+      const l = parseNum('largo'), w = parseNum('ancho'), h = parseNum('alto'), weight = parseNum('pesoUnidad');
+      const units = Number.parseInt($('numUnidades').value, 10);
+      const tipo = $('tipoCarga').value;
+      const codigoPalet = $('codigoPalet').value.trim();
+
+      if (!(l > 0)) requiredErrors.push(t('fields.largo'));
+      if (!(w > 0)) requiredErrors.push(t('fields.ancho'));
+      if (!(h > 0)) requiredErrors.push(t('fields.alto'));
+      if (!(weight > 0)) requiredErrors.push(t('fields.peso'));
+      if (!(units > 0)) requiredErrors.push(t('fields.unidades'));
+      if (!tipo) requiredErrors.push(t('fields.tipo'));
+      if (tipo === 'paletizada' && !codigoPalet) requiredErrors.push(t('fields.palet'));
+
+      if (requiredErrors.length) { $('formError').textContent = t('formErrorBase') + requiredErrors.join(', '); return; }
+      $('formError').textContent = '';
+
+      const cargo = { l, w, h, weight, units, apilable: $('apilable').checked, fragil: $('fragil').checked, peligrosa: $('peligrosa').checked, req: $('requisitos').value };
+      const transport = DATA.find(d => d.id === state.selectedId);
+      const out = computeOptimization(cargo, transport);
+      const maxText = state.lang === 'en' ? 'max' : 'máx';
+      const expeditionText = state.lang === 'en' ? 'shipment units' : 'unidades de la expedición';
+
+      $('results').classList.add('active');
+      $('factibleStatus').textContent = out.feasible ? t('factible') : t('noFactible');
+      $('factibleStatus').className = 'status ' + (out.feasible ? 'ok' : 'bad');
+      $('m1Value').textContent = `${out.maxUnits.toLocaleString()} / ${out.maxLoadable.toLocaleString()}`;
+      $('m2Value').textContent = `${out.rows} x ${out.cols} x ${out.levels} (${out.levelsMax} ${maxText})`;
+      $('m3Value').textContent = out.volPct.toFixed(1) + '%';
+      $('m4Value').textContent = out.weightPct.toFixed(1) + '%';
+      setBar('barVolFill', 'barVolVal', out.volPct, out.volPct > 100);
+      setBar('barPesoFill', 'barPesoVal', out.weightPct, out.weightPct > 100);
+
+      const ul = $('alertsList'); ul.innerHTML = '';
+      const uniqueWarnings = [...new Set(out.warnings)];
+      if (!uniqueWarnings.length) {
+        const li = document.createElement('li'); li.textContent = t('noWarnings'); ul.appendChild(li);
+      } else {
+        uniqueWarnings.forEach((wKey) => { const li = document.createElement('li'); li.textContent = t('warnings.' + wKey); ul.appendChild(li); });
+      }
+
+      $('transportImg').src = out.transport.image;
+      $('transportCaption').textContent = out.transport.caption[state.lang] + ` (${out.transport.name[state.lang]}) - ${out.maxUnits}/${out.requestedUnits} ${expeditionText}.`;
+      renderMiniGrid(out.maxUnits, out.maxLoadable);
+    }
+    function clearForm() {
+      ['largo','ancho','alto','pesoUnidad','numUnidades','codigoPalet','requisitos'].forEach(id => $(id).value = '');
+      $('tipoCarga').value = '';
+      $('apilable').checked = true;
+      $('fragil').checked = false;
+      $('peligrosa').checked = false;
+      $('formError').textContent = '';
+      $('results').classList.remove('active');
+    }
+
+    function bindEvents() {
+      $('langSelect').addEventListener('change', (e) => { state.lang = e.target.value; applyTexts(); });
+      $('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
+      $('calcBtn').addEventListener('click', calculate);
+      $('clearBtn').addEventListener('click', clearForm);
+      $('tipoCarga').addEventListener('change', () => { $('paletCodeWrap').style.display = $('tipoCarga').value !== 'paletizada' ? 'none' : 'block'; });
+    }
+
+    function initParticles() {
+      const canvas = $('particles');
+      const ctx = canvas.getContext('2d');
+      const points = [];
+
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+
+      function createPoints() {
+        points.length = 0;
+        const count = Math.max(90, Math.floor((window.innerWidth * window.innerHeight) / 12000));
+        for (let i = 0; i < count; i++) {
+          points.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.5, vy: -0.2 - Math.random() * 0.7, r: 0.8 + Math.random() * 2.5, a: 0.1 + Math.random() * 0.6 });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const dark = document.body.getAttribute('data-theme') === 'dark';
+        for (const p of points) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = dark ? `rgba(56, 189, 248, ${p.a})` : `rgba(14, 116, 144, ${Math.max(.06,p.a-0.2)})`;
+          ctx.fill();
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize(); createPoints(); draw();
+      window.addEventListener('resize', () => { resize(); createPoints(); });
+    }
+
+    function init() {
+      $('langSelect').value = state.lang;
+      applyTheme();
+      bindEvents();
+      applyTexts();
+      renderReference();
+      renderTransports();
+      renderSelectedRestrictions();
+      initParticles();
+      $('paletCodeWrap').style.display = 'none';
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.theme-dark {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(900px 420px at 90% 0%, rgba(20, 184, 166, 0.14), transparent 58%),
+    linear-gradient(140deg, #020617 0%, #0f172a 45%, #0a1327 100%);
+}
+
+.theme-light {
+  background:
+    radial-gradient(1200px 600px at 5% -20%, rgba(34, 211, 238, 0.18), transparent 60%),
+    radial-gradient(900px 420px at 95% -5%, rgba(56, 189, 248, 0.13), transparent 58%),
+    linear-gradient(160deg, #f8fafc 0%, #ecfeff 45%, #f1f5f9 100%);
+}
+
+@media (max-width: 640px) {
+  .theme-dark,
+  .theme-light {
+    background-attachment: scroll;
+  }
+}
