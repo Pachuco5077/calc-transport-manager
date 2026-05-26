@@ -4,7 +4,7 @@
     subtitle: 'Plan shipments with realistic logistics rules and operational alerts.',
   },
   header: {
-    productName: 'LogiCalc AI',
+    productName: 'LogiCalc',
     productTagline: 'Logistics optimization',
   },
   nav: {

@@ -9,7 +9,7 @@ const Footer = () => {
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
         <div className="mb-4 grid gap-5 md:grid-cols-3">
           <div>
-            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">LogiCalc AI</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">LogiCalc</p>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t('footer.description')}</p>
           </div>
           <div>
@@ -25,7 +25,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <p className="text-xs text-slate-500 dark:text-slate-500">© {year} LogiCalc AI. {t('footer.rights')}</p>
+        <p className="text-xs text-slate-500 dark:text-slate-500">© {year} LogiCalc. {t('footer.rights')}</p>
       </div>
     </footer>
   );

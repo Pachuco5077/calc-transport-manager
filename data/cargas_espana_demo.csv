@@ -1,0 +1,41 @@
+﻿Id,CargadorOrigen,DescripcionMercancia,Destinatario,Destino,Dimension,Referencia
+1,Madrid,Normal,Distribuciones Sol Iberia,Barcelona,1.20x0.80x1.40 m,RG-1001
+2,Barcelona,Perecedera,Frio Express Norte,Madrid,1.10x0.90x1.60 m,RG-1002
+3,Valencia,Especial,Terminal Levante Logistica,Madrid,2.20x1.50x1.90 m,RG-1003
+4,Bilbao,Peligrosa,Quimicos Peninsulares,Valencia,1.00x1.00x1.20 m,RG-1004
+5,Madrid,Normal,Cadena Retail Centro,Barcelona,1.30x1.00x1.50 m,RG-1005
+6,Barcelona,Especial,Almacen Mediterraneo,Madrid,2.40x1.20x1.80 m,RG-1006
+7,Valencia,Perecedera,Frutas y Mar Select,Bilbao,1.20x1.00x1.30 m,RG-1007
+8,Madrid,Normal,Market Iberico,Valencia,1.00x0.80x1.10 m,RG-1008
+9,Bilbao,Normal,Distribuciones Norte,Madrid,1.20x0.80x1.20 m,RG-1009
+10,Barcelona,Peligrosa,Industria Delta,Valencia,1.10x0.90x1.40 m,RG-1010
+11,Madrid,Especial,Proyectos Urban Cargo,Barcelona,2.60x1.70x2.10 m,RG-1011
+12,Valencia,Normal,Operador Sur Europa,Madrid,1.40x1.10x1.60 m,RG-1012
+13,Bilbao,Perecedera,Cold Chain Iberia,Barcelona,1.00x0.80x1.20 m,RG-1013
+14,Madrid,Normal,Hub Central Madrid,Barcelona,1.20x0.80x1.30 m,RG-1014
+15,Barcelona,Especial,Proyecto Costa Este,Madrid,2.00x1.50x1.80 m,RG-1015
+16,Valencia,Normal,Canal Comercial Levante,Valencia,1.30x1.00x1.50 m,RG-1016
+17,Madrid,Peligrosa,Refineria Gestion Norte,Bilbao,1.00x1.00x1.10 m,RG-1017
+18,Barcelona,Perecedera,Alimentos Fast Route,Madrid,1.10x0.90x1.40 m,RG-1018
+19,Valencia,Normal,Plataforma Sur Valencia,Barcelona,1.20x0.80x1.20 m,RG-1019
+20,Madrid,Especial,Infraestructura Iberica,Madrid,2.80x1.80x2.20 m,RG-1020
+21,Bilbao,Normal,Nodo Atlantico,Valencia,1.30x1.10x1.50 m,RG-1021
+22,Barcelona,Normal,Retail BCN Hub,Barcelona,1.20x0.80x1.30 m,RG-1022
+23,Madrid,Perecedera,Fresh Iberian Cargo,Valencia,1.00x0.80x1.20 m,RG-1023
+24,Valencia,Especial,Logis Valencia Prime,Madrid,2.10x1.40x1.70 m,RG-1024
+25,Madrid,Normal,Envios Castilla,Barcelona,1.20x0.90x1.40 m,RG-1025
+26,Barcelona,Normal,Terminal B30,Madrid,1.10x0.80x1.20 m,RG-1026
+27,Bilbao,Especial,Basque Industrial Cargo,Barcelona,2.30x1.50x1.90 m,RG-1027
+28,Madrid,Peligrosa,Chem Safe Transit,Valencia,1.00x1.00x1.30 m,RG-1028
+29,Valencia,Perecedera,Mar y Tierra Foods,Madrid,1.20x0.80x1.20 m,RG-1029
+30,Madrid,Normal,Centro Distribucion M40,Barcelona,1.40x1.00x1.60 m,RG-1030
+31,Barcelona,Especial,Obra Tecnica Catalunya,Bilbao,2.50x1.60x2.00 m,RG-1031
+32,Valencia,Normal,Levante Retail Supply,Madrid,1.10x0.90x1.30 m,RG-1032
+33,Madrid,Perecedera,Frio Madrid Norte,Barcelona,1.00x0.80x1.20 m,RG-1033
+34,Bilbao,Normal,Puerta Norte Cargo,Madrid,1.30x1.00x1.50 m,RG-1034
+35,Barcelona,Peligrosa,Industria BCN Quimica,Valencia,1.10x1.00x1.20 m,RG-1035
+36,Madrid,Especial,Proyecto Ferial Centro,Madrid,2.70x1.70x2.10 m,RG-1036
+37,Valencia,Normal,Ruta Costera Sur,Barcelona,1.20x0.80x1.20 m,RG-1037
+38,Madrid,Normal,Distribucion Nacional Uno,Madrid,1.20x0.80x1.30 m,RG-1038
+39,Bilbao,Perecedera,Cadena Fresca Norte,Valencia,1.00x0.80x1.10 m,RG-1039
+40,Barcelona,Especial,Especiales BCN Transport,Madrid,2.20x1.40x1.80 m,RG-1040

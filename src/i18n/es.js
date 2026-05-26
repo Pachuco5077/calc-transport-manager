@@ -4,7 +4,7 @@
     subtitle: 'Planifica expediciones con criterios logísticos reales y alertas operativas.',
   },
   header: {
-    productName: 'LogiCalc AI',
+    productName: 'LogiCalc',
     productTagline: 'Optimización logística',
   },
   nav: {
